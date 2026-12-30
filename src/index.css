@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  h1, h2, h3 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid #2f6b3f;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Fixed, GPU-safe nutrition-inspired ivory wallpaper framing edges & corners
+     while preserving a calm, bright, high-contrast center for reading & tables. */
+  .pp-wallpaper {
+    position: relative;
+    min-height: 100vh;
+    background-color: #fcf9f2;
+    isolation: isolate;
+  }
+  .pp-wallpaper::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse 74% 78% at 50% 46%, rgba(252, 249, 242, 0.90) 0%, rgba(252, 249, 242, 0.62) 60%, rgba(252, 249, 242, 0.24) 100%),
+      linear-gradient(180deg, rgba(252, 249, 242, 0.34) 0%, rgba(252, 249, 242, 0.08) 18%, rgba(252, 249, 242, 0.08) 84%, rgba(252, 249, 242, 0.42) 100%),
+      url('./assets/images/nutrition_wallpaper_mobile_1798626287933.jpg');
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+  @media (min-width: 768px) {
+    .pp-wallpaper::before {
+      background-image:
+        radial-gradient(ellipse 68% 78% at 50% 48%, rgba(252, 249, 242, 0.92) 0%, rgba(252, 249, 242, 0.60) 58%, rgba(252, 249, 242, 0.18) 100%),
+        linear-gradient(180deg, rgba(252, 249, 242, 0.30) 0%, rgba(252, 249, 242, 0.04) 22%, rgba(252, 249, 242, 0.04) 82%, rgba(252, 249, 242, 0.35) 100%),
+        url('./assets/images/nutrition_wallpaper_ivory_1798626286730.jpg');
+      background-position: center center;
+    }
+  }
+  .pp-wallpaper > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Simpler, airy mobile-first backdrop for Student Feedback & Chef Video Portal */
+  .pp-wallpaper-mobile {
+    position: relative;
+    min-height: 100vh;
+    background-color: #fcf9f2;
+    isolation: isolate;
+  }
+  .pp-wallpaper-mobile::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse 84% 78% at 50% 46%, rgba(252, 249, 242, 0.92) 0%, rgba(252, 249, 242, 0.68) 64%, rgba(252, 249, 242, 0.30) 100%),
+      url('./assets/images/nutrition_wallpaper_mobile_1798626287933.jpg');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+  .pp-wallpaper-mobile > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Rich forest green botanical summary hero card surface */
+  .pp-hero-forest {
+    background-color: #1f4a2c;
+    background-image:
+      linear-gradient(125deg, rgba(22, 55, 31, 0.92) 0%, rgba(31, 74, 44, 0.85) 54%, rgba(38, 87, 51, 0.72) 100%),
+      url('./assets/images/hero_forest_botanical_1798626286882.jpg');
+    background-size: cover;
+    background-position: center right;
+    box-shadow: 0 16px 38px rgba(22, 55, 31, 0.22), 0 2px 8px rgba(22, 55, 31, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+  }
+
+  .pp-card {
+    background-color: rgba(255, 253, 249, 0.96);
+    @apply border border-line/90 rounded-2xl shadow-card transition-[box-shadow,border-color,transform] duration-200;
+  }
+  .pp-card-warm {
+    background-color: rgba(250, 245, 234, 0.94);
+    @apply border border-line/90 rounded-2xl shadow-card;
+  }
+  .pp-card-interactive {
+    @apply pp-card hover:shadow-cardHover hover:border-leaf-200;
+  }
+  .pp-btn {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-leaf-600 text-white font-semibold text-sm shadow-[0_2px_8px_rgba(47,107,63,0.22)] transition-[background-color,box-shadow,transform] duration-150 hover:bg-leaf-700 hover:shadow-[0_6px_16px_rgba(47,107,63,0.26)] hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.985] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:active:scale-100 disabled:shadow-none;
+  }
+  .pp-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-white/95 text-leaf-700 border-[1.5px] border-leaf-600/80 font-semibold text-sm shadow-[0_1px_3px_rgba(31,42,34,0.05)] transition-[background-color,border-color,box-shadow,transform] duration-150 hover:bg-leaf-50 hover:border-leaf-600 hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.985] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+  }
+  .pp-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-white/95 text-clay-500 border-[1.5px] border-clay-400/85 font-semibold text-sm transition-[background-color,border-color,transform] duration-150 hover:bg-clay-50 hover:border-clay-500 active:scale-[0.985] disabled:opacity-40;
+  }
+  .pp-input {
+    @apply w-full min-h-[44px] border-[1.5px] border-line rounded-[11px] px-3.5 bg-white/95 text-base text-ink placeholder:text-ink-soft/50 focus:outline-none focus:border-leaf-500 focus:ring-2 focus:ring-leaf-100 transition-[border-color,box-shadow,background-color] duration-150;
+  }
+  .pp-label {
+    @apply block text-xs font-bold text-ink-soft mb-1.5;
+  }
+  .pp-eyebrow {
+    @apply text-[11px] uppercase tracking-[0.07em] text-ink-soft font-bold;
+  }
+  .pp-chip {
+    @apply inline-flex items-center min-h-[44px] px-4 rounded-full border-[1.5px] border-line bg-white/95 font-semibold text-sm text-ink cursor-pointer transition-[border-color,background-color,box-shadow,transform] duration-150 hover:border-leaf-300 hover:bg-leaf-50/60;
+  }
+  .pp-chip-on {
+    @apply bg-leaf-600 border-leaf-600 text-white shadow-[0_2px_8px_rgba(47,107,63,0.24)] hover:bg-leaf-700 hover:border-leaf-700;
+  }
+  .pp-fine {
+    @apply text-xs text-ink-soft leading-relaxed;
+  }
+  .pp-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .pp-wallpaper::before,
+  .pp-wallpaper-mobile::before {
+    display: none !important;
+    background: none !important;
+  }
+  .pp-wallpaper,
+  .pp-wallpaper-mobile {
+    background: #ffffff !important;
+  }
+  body.pp-printing-sheet * {
+    visibility: hidden;
+  }
+  body.pp-printing-sheet #pp-print-sheet,
+  body.pp-printing-sheet #pp-print-sheet * {
+    visibility: visible;
+  }
+  body.pp-printing-sheet #pp-print-sheet {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 16px;
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+  .pp-no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,522 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoshanPlate — Swaps &amp; Smart Alternatives</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2F6B3F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E4EFE3',
+        'on-primary-container': '#1F4A2C',
+        'secondary': '#E0A21B',
+        'on-secondary': '#1F2A22',
+        'secondary-container': '#FBEFCF',
+        'on-secondary-container': '#7A5600',
+        'error': '#C4553A',
+        'on-error': '#070707',
+        'error-container': '#F8E0D8',
+        'on-error-container': '#8A2B2B',
+        'surface': '#FBF7EE',
+        'on-surface': '#1F2A22',
+        'surface-variant': '#F0EADB',
+        'on-surface-variant': '#5B665E',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF6EA',
+        'outline': '#E6DFCE',
+        'outline-variant': '#D9D4C5',
+        'dark-card': '#251F1A',
+        'on-dark-card': '#FFFFFF',
+        'success': '#4FAE6A',
+        'on-success': '#1F2A22',
+        'info-container': '#E6EEFB',
+        'on-info-container': '#2B4F8A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '20px',
+        '2xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22.5px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.06em', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'bar-fill': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'bar-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'bar-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .pp-dot { width: 22px; height: 22px; border-radius: 9999px; background: radial-gradient(circle at 50% 50%, #fbf7ee 0 30%, #e0a21b 31% 55%, #2f6b3f 56%); flex-shrink: 0; }
+    .pp-hero-grad { background: linear-gradient(160deg, #2f6b3f, #1f4a2c); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[1320px] mx-auto px-4 md:px-6 lg:px-10 py-4 md:py-6 flex flex-col gap-3">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between py-1">
+      <div class="flex items-center gap-2">
+        <span class="pp-dot" aria-hidden="true"></span>
+        <span class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">PoshanPlate</span>
+      </div>
+      <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Prototype · build 23 · 30 Dec 2026</span>
+    </header>
+
+    <!-- Modelled figures banner -->
+    <div class="bg-secondary-container border border-secondary rounded-md px-3 py-2.5 font-body text-body-sm text-on-secondary-container">
+      <strong class="font-label">Modelled figures.</strong> Dish values and costs are illustrative, not measured results.
+    </div>
+
+    <!-- Primary Admin Navigation (8 tabs: Plan, Swaps, Ingredients, Report, Pilot, Feedback, Recipes, About) -->
+    <nav aria-label="Primary navigation" class="bg-surface-variant p-1 rounded-lg">
+      <div role="tablist" class="grid grid-cols-4 lg:grid-cols-8 gap-1.5">
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant hover:text-on-surface cursor-pointer">Plan</button>
+        <button role="tab" aria-selected="true" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-surface-container-lowest font-label text-label-md text-primary shadow-sm cursor-pointer">Swaps</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant hover:text-on-surface cursor-pointer">Ingredients</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant hover:text-on-surface cursor-pointer">Report</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant hover:text-on-surface cursor-pointer">Pilot</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant hover:text-on-surface cursor-pointer">Feedback</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant hover:text-on-surface cursor-pointer">Recipes</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant hover:text-on-surface cursor-pointer">About</button>
+      </div>
+    </nav>
+
+    <!-- Voice assistant bar -->
+    <details class="bg-surface-container-low border border-outline rounded-md px-3 py-2">
+      <summary class="font-label text-label-md text-primary cursor-pointer list-none flex items-center justify-between">
+        <span>Voice assistant</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+      </summary>
+      <p class="font-body text-body-sm text-on-surface-variant pt-2">Ask in English or Kannada: &#34;Suggest a cheaper iron-rich swap for Toor dal.&#34;</p>
+    </details>
+
+    <main class="flex flex-col gap-5">
+
+      <!-- Existing Menu Score Hero Card -->
+      <section class="pp-hero-grad text-on-primary rounded-2xl p-5 flex flex-col gap-3">
+        <div class="flex items-center gap-4">
+          <svg width="72" height="72" viewBox="0 0 80 80" aria-hidden="true" class="shrink-0">
+            <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="7"></circle>
+            <circle cx="40" cy="40" r="32" fill="none" stroke="#ffd36b" stroke-width="7" stroke-linecap="round" stroke-dasharray="52 201" transform="rotate(-90 40 40)"></circle>
+            <text x="40" y="47" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="800" font-family="Inter, sans-serif">26</text>
+          </svg>
+          <div>
+            <p class="font-label text-label-sm uppercase text-primary-container">Menu score · 5 dishes</p>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg tabular-nums">26.2<span class="font-body text-body-md opacity-80">/100</span></h1>
+            <p class="font-body text-body-sm opacity-90">Starting menu. Avg plate Rs 43.0.</p>
+          </div>
+        </div>
+        <div class="grid gap-2">
+          <div>
+            <div class="flex justify-between font-body text-body-sm"><span>Protein, avg share of target</span><span class="tabular-nums">6.8 g · 41%</span></div>
+            <div class="h-2 rounded-full bg-on-primary/20 mt-1 overflow-hidden"><div class="h-full bg-secondary rounded-full" style="width:41%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between font-body text-body-sm"><span>Iron</span><span class="tabular-nums">1.8 mg · 22%</span></div>
+            <div class="h-2 rounded-full bg-on-primary/20 mt-1 overflow-hidden"><div class="h-full bg-error rounded-full" style="width:22%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between font-body text-body-sm"><span>Fibre</span><span class="tabular-nums">2.4 g · 24%</span></div>
+            <div class="h-2 rounded-full bg-on-primary/20 mt-1 overflow-hidden"><div class="h-full bg-error rounded-full" style="width:24%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Existing Audience & Priority Filters -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <span class="block font-label text-label-sm text-on-surface-variant mb-2">Who eats here</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="min-h-[40px] px-4 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer">Mixed hostel</button>
+            <button type="button" class="min-h-[40px] px-4 rounded-full bg-surface-container-lowest border border-outline text-on-surface font-label text-label-md cursor-pointer">Men</button>
+            <button type="button" class="min-h-[40px] px-4 rounded-full bg-surface-container-lowest border border-outline text-on-surface font-label text-label-md cursor-pointer">Women</button>
+          </div>
+        </div>
+        <div>
+          <span class="block font-label text-label-sm text-on-surface-variant mb-2">What matters most</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="min-h-[40px] px-4 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer">Equal</button>
+            <button type="button" class="min-h-[40px] px-4 rounded-full bg-surface-container-lowest border border-outline text-on-surface font-label text-label-md cursor-pointer">Iron priority</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- UPGRADE 1: Smart Ingredient Substitution Engine (Smart Alternatives inside Swaps) -->
+      <section aria-labelledby="smart-alt-heading" class="bg-surface-container-lowest border border-outline rounded-xl shadow-sm p-4 md:p-5 flex flex-col gap-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 id="smart-alt-heading" class="font-headline text-headline-md text-on-surface">Smart Alternatives</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Ingredient Substitution Engine</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">
+              Triggered automatically when an ingredient spikes in price or drops below required stock. Ranked by price, inventory, nutrition, compatibility, allergens, and local seasonality.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="trigger-select" class="font-label text-label-sm text-on-surface-variant">Alert item:</label>
+            <select id="trigger-select" class="min-h-10 rounded-md border border-outline bg-surface text-on-surface font-label text-label-md px-3">
+              <option value="toordal">Toor dal (Price +24% · Low stock)</option>
+              <option value="tomato">Tomato (Price +40% · Expensive)</option>
+              <option value="cardamom">Cardamom (No suitable match)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Confirmation / Preview Feedback Banner -->
+        <div id="swap-status-banner" hidden class="rounded-md px-3 py-2.5 font-body text-body-sm flex items-center justify-between gap-2">
+          <span id="swap-status-text"></span>
+          <button type="button" id="reset-swap-btn" class="font-label text-label-sm underline cursor-pointer">Reset</button>
+        </div>
+
+        <!-- Empty / No Suitable Alternative State -->
+        <div id="no-alt-state" hidden class="bg-surface-container-low border border-outline rounded-lg p-5 text-center flex flex-col items-center gap-2">
+          <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">search_off</span>
+          <h3 class="font-title text-title-md text-on-surface">No suitable alternative found</h3>
+          <p class="font-body text-body-sm text-on-surface-variant max-w-md">
+            No in-stock local ingredient matches the flavour profile and allergen constraints for <strong class="text-on-surface">Cardamom</strong> in this dish. Keep the current ingredient or reduce portion size.
+          </p>
+        </div>
+
+        <!-- Side-by-Side Comparison Card -->
+        <div id="comparison-view" class="flex flex-col gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+            <!-- Original Ingredient -->
+            <article class="bg-error-container/50 border border-error/40 rounded-lg p-4 flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="font-label text-label-sm uppercase text-on-error-container">Original ingredient</span>
+                  <h3 id="orig-name" class="font-title text-title-md text-on-surface mt-0.5">Toor dal (Split pigeon pea)</h3>
+                  <p id="orig-reason" class="font-body text-body-sm text-on-error-container font-semibold">Rs 168/kg (+24% spike) · Low stock: 6 kg / 18 kg req.</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+                  <span>Expensive</span>
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 bg-surface-container-lowest rounded-md p-3 border border-outline">
+                <div>
+                  <span class="block font-label text-label-sm text-on-surface-variant">Weekly Qty</span>
+                  <span id="orig-qty" class="font-mono text-label-lg text-on-surface tabular-nums">18.0 kg</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-on-surface-variant">Weekly Cost (est.)</span>
+                  <span id="orig-cost" class="font-mono text-label-lg text-on-error-container tabular-nums">Rs 3,024</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1 font-body text-body-sm text-on-surface">
+                <div class="flex justify-between"><span>Protein (per 100g dry)</span><span id="orig-prot" class="font-mono tabular-nums">22.3 g</span></div>
+                <div class="flex justify-between"><span>Iron (per 100g dry)</span><span id="orig-iron" class="font-mono tabular-nums">2.7 mg</span></div>
+                <div class="flex justify-between"><span>Fibre (per 100g dry)</span><span id="orig-fib" class="font-mono tabular-nums">9.1 g</span></div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mt-auto pt-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-outline font-label text-label-sm text-on-surface-variant">Allergen-free</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-outline font-label text-label-sm text-on-surface-variant">Dish: Rice + sambar meals</span>
+              </div>
+            </article>
+
+            <!-- Recommended Smart Alternative -->
+            <article class="bg-primary-container/60 border border-primary/40 rounded-lg p-4 flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="font-label text-label-sm uppercase text-on-primary-container">Recommended alternative</span>
+                  <h3 id="alt-name" class="font-title text-title-md text-on-surface mt-0.5">Horse gram (Hurali) + Moong dal blend</h3>
+                  <p id="alt-reason" class="font-body text-body-sm text-on-primary-container font-semibold">Rs 108/kg · In stock: 34 kg · Karnataka seasonal</p>
+                </div>
+                <span id="alt-savings-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0 tabular-nums">
+                  <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+                  <span>Save Rs 1,080/wk</span>
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 bg-surface-container-lowest rounded-md p-3 border border-outline">
+                <div>
+                  <span class="block font-label text-label-sm text-on-surface-variant">Weekly Qty</span>
+                  <span id="alt-qty" class="font-mono text-label-lg text-on-surface tabular-nums">18.0 kg</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-on-surface-variant">Weekly Cost (est.)</span>
+                  <span id="alt-cost" class="font-mono text-label-lg text-primary tabular-nums">Rs 1,944</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1 font-body text-body-sm text-on-surface">
+                <div class="flex justify-between"><span>Protein (per 100g dry)</span><span id="alt-prot" class="font-mono tabular-nums text-primary font-semibold">23.1 g (+0.8 g)</span></div>
+                <div class="flex justify-between"><span>Iron (per 100g dry)</span><span id="alt-iron" class="font-mono tabular-nums text-primary font-semibold">4.5 mg (+1.8 mg)</span></div>
+                <div class="flex justify-between"><span>Fibre (per 100g dry)</span><span id="alt-fib" class="font-mono tabular-nums text-primary font-semibold">10.4 g (+1.3 g)</span></div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mt-auto pt-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Allergen-free</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Sambar compatible</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Local seasonal</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Inline SVG Nutritional Comparison Chart -->
+          <div class="bg-surface-container-low border border-outline rounded-lg p-3.5 flex flex-col gap-2">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">Nutritional Comparison (per 100g dry, IFCT-2017)</span>
+              <div class="flex items-center gap-4 font-label text-label-sm">
+                <span class="inline-flex items-center gap-1.5 text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-outline-variant inline-block"></span>Original</span>
+                <span class="inline-flex items-center gap-1.5 text-primary"><span class="w-2.5 h-2.5 rounded-sm bg-primary inline-block"></span>Smart Alternative</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 600 96" class="w-full h-24" role="img" aria-label="Nutritional comparison chart showing higher protein, iron, and fibre for the smart alternative">
+              <!-- Protein -->
+              <text x="0" y="20" fill="#5B665E" font-size="11" font-family="Noto Sans, sans-serif" font-weight="600">Protein</text>
+              <rect x="90" y="9" width="290" height="8" rx="4" fill="#D9D4C5"></rect>
+              <rect x="90" y="20" width="305" height="8" rx="4" fill="#2F6B3F"></rect>
+              <text x="405" y="23" fill="#2F6B3F" font-size="11" font-family="Spline Sans Mono, monospace">23.1 g vs 22.3 g</text>
+              <!-- Iron -->
+              <text x="0" y="52" fill="#5B665E" font-size="11" font-family="Noto Sans, sans-serif" font-weight="600">Iron</text>
+              <rect x="90" y="41" width="160" height="8" rx="4" fill="#D9D4C5"></rect>
+              <rect x="90" y="52" width="265" height="8" rx="4" fill="#2F6B3F"></rect>
+              <text x="365" y="55" fill="#2F6B3F" font-size="11" font-family="Spline Sans Mono, monospace">4.5 mg vs 2.7 mg</text>
+              <!-- Fibre -->
+              <text x="0" y="84" fill="#5B665E" font-size="11" font-family="Noto Sans, sans-serif" font-weight="600">Fibre</text>
+              <rect x="90" y="73" width="235" height="8" rx="4" fill="#D9D4C5"></rect>
+              <rect x="90" y="84" width="270" height="8" rx="4" fill="#2F6B3F"></rect>
+              <text x="370" y="87" fill="#2F6B3F" font-size="11" font-family="Spline Sans Mono, monospace">10.4 g vs 9.1 g</text>
+            </svg>
+          </div>
+
+          <!-- Preview Impact Panel (toggled by Preview button) -->
+          <div id="preview-panel" hidden class="bg-surface-container-low border border-outline rounded-lg p-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-4 font-body text-body-sm">
+              <span><strong>Dish score:</strong> <span class="tabular-nums">45 → <span class="text-primary font-bold">52 (+7 pts)</span></span></span>
+              <span><strong>Plate cost:</strong> <span class="tabular-nums">Rs 55 → <span class="text-primary font-bold">Rs 51 (-Rs 4)</span></span></span>
+              <span><strong>Monthly savings (modelled):</strong> <span class="tabular-nums text-primary font-bold">Rs 4,320</span></span>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-variant">Modelled preview — not saved yet</span>
+          </div>
+
+          <!-- Controls: Preview, Approve, Reject -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" id="btn-approve" class="min-h-11 px-5 rounded-md bg-primary text-on-primary font-label text-label-md inline-flex items-center gap-1.5 shadow-sm cursor-pointer hover:bg-on-primary-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              <span>Approve</span>
+            </button>
+            <button type="button" id="btn-preview" class="min-h-11 px-4 rounded-md bg-surface-container-lowest text-primary border border-primary font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer hover:bg-primary-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              <span>Preview</span>
+            </button>
+            <button type="button" id="btn-reject" class="min-h-11 px-4 rounded-md bg-surface-container-lowest text-on-error-container border border-error font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer hover:bg-error-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">cancel</span>
+              <span>Reject</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Existing Dishes on your menu (Preserved) -->
+      <section aria-labelledby="dishes-heading" class="flex flex-col gap-3">
+        <h2 id="dishes-heading" class="font-headline text-headline-md text-on-surface">Dishes on your menu</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 items-stretch">
+          <!-- Dish 1 -->
+          <article class="bg-surface-container-lowest border border-outline rounded-xl p-4 flex flex-col gap-2.5">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full border-4 border-error flex items-center justify-center font-headline text-title-md text-on-surface shrink-0 tabular-nums">18</div>
+              <div class="min-w-0">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">Tiffin · 1</span>
+                <h3 class="font-title text-title-md text-on-surface">Plain dosa + chutney</h3>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Range 13.4–22.3 · Rs 35</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Modelled data ±25%</span>
+              <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Veg</span>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-auto pt-2">
+              <button type="button" class="min-h-[40px] px-3.5 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Suggest swaps</button>
+              <button type="button" class="min-h-[40px] px-3.5 rounded-md bg-surface-container-lowest border border-primary text-primary font-label text-label-md cursor-pointer">Edit values</button>
+            </div>
+          </article>
+
+          <!-- Dish 2 -->
+          <article class="bg-surface-container-lowest border border-outline rounded-xl p-4 flex flex-col gap-2.5">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full border-4 border-error flex items-center justify-center font-headline text-title-md text-on-surface shrink-0 tabular-nums">22</div>
+              <div class="min-w-0">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">Meal · 2</span>
+                <h3 class="font-title text-title-md text-on-surface">Veg fried rice</h3>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Range 16.8–27.9 · Rs 50</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Modelled data ±25%</span>
+              <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Veg</span>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-auto pt-2">
+              <button type="button" class="min-h-[40px] px-3.5 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Suggest swaps</button>
+              <button type="button" class="min-h-[40px] px-3.5 rounded-md bg-surface-container-lowest border border-primary text-primary font-label text-label-md cursor-pointer">Edit values</button>
+            </div>
+          </article>
+
+          <!-- Dish 5 (Affected by Toor dal smart alternative) -->
+          <article class="bg-surface-container-lowest border border-primary rounded-xl p-4 flex flex-col gap-2.5">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full border-4 border-secondary flex items-center justify-center font-headline text-title-md text-on-surface shrink-0 tabular-nums">45</div>
+              <div class="min-w-0">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">Meal · 5</span>
+                <h3 class="font-title text-title-md text-on-surface">Rice + sambar meals</h3>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Range 33.5–55.8 · Rs 55</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Modelled data ±25%</span>
+              <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">1 ingredient alert</span>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-auto pt-2">
+              <button type="button" class="min-h-[40px] px-3.5 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Suggest swaps</button>
+              <button type="button" class="min-h-[40px] px-3.5 rounded-md bg-surface-container-lowest border border-primary text-primary font-label text-label-md cursor-pointer">Edit values</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="pt-6 pb-4 text-center font-body text-body-sm text-on-surface-variant">
+      Team ThinkMates · Poshan Score v3 · Not medical advice · build 23 · 30 Dec 2026 · Saved on this device
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var data = {
+        toordal: {
+          origName: "Toor dal (Split pigeon pea)",
+          origReason: "Rs 168/kg (+24% spike) · Low stock: 6 kg / 18 kg req.",
+          origQty: "18.0 kg", origCost: "Rs 3,024", origProt: "22.3 g", origIron: "2.7 mg", origFib: "9.1 g",
+          altName: "Horse gram (Hurali) + Moong dal blend",
+          altReason: "Rs 108/kg · In stock: 34 kg · Karnataka seasonal",
+          altBadge: "Save Rs 1,080/wk",
+          altQty: "18.0 kg", altCost: "Rs 1,944",
+          altProt: "23.1 g (+0.8 g)", altIron: "4.5 mg (+1.8 mg)", altFib: "10.4 g (+1.3 g)"
+        },
+        tomato: {
+          origName: "Fresh Tomato (Hybrid)",
+          origReason: "Rs 84/kg (+40% spike) · Seasonal shortage",
+          origQty: "25.0 kg", origCost: "Rs 2,100", origProt: "0.9 g", origIron: "0.6 mg", origFib: "1.2 g",
+          altName: "Tamarind + Kokum + Tomato puree (30/70)",
+          altReason: "Rs 46/kg eq. · In stock: 22 kg · Local pantry",
+          altBadge: "Save Rs 950/wk",
+          altQty: "25.0 kg eq.", altCost: "Rs 1,150",
+          altProt: "1.1 g (+0.2 g)", altIron: "1.4 mg (+0.8 mg)", altFib: "2.1 g (+0.9 g)"
+        }
+      };
+
+      var sel = document.getElementById("trigger-select");
+      var comp = document.getElementById("comparison-view");
+      var empty = document.getElementById("no-alt-state");
+      var previewPanel = document.getElementById("preview-panel");
+      var statusBanner = document.getElementById("swap-status-banner");
+      var statusText = document.getElementById("swap-status-text");
+
+      sel.addEventListener("change", function () {
+        statusBanner.hidden = true;
+        previewPanel.hidden = true;
+        if (sel.value === "cardamom") {
+          comp.hidden = true;
+          empty.hidden = false;
+        } else {
+          empty.hidden = true;
+          comp.hidden = false;
+          var d = data[sel.value];
+          document.getElementById("orig-name").textContent = d.origName;
+          document.getElementById("orig-reason").textContent = d.origReason;
+          document.getElementById("orig-qty").textContent = d.origQty;
+          document.getElementById("orig-cost").textContent = d.origCost;
+          document.getElementById("orig-prot").textContent = d.origProt;
+          document.getElementById("orig-iron").textContent = d.origIron;
+          document.getElementById("orig-fib").textContent = d.origFib;
+          document.getElementById("alt-name").textContent = d.altName;
+          document.getElementById("alt-reason").textContent = d.altReason;
+          document.getElementById("alt-savings-badge").textContent = d.altBadge;
+          document.getElementById("alt-qty").textContent = d.altQty;
+          document.getElementById("alt-cost").textContent = d.altCost;
+          document.getElementById("alt-prot").textContent = d.altProt;
+          document.getElementById("alt-iron").textContent = d.altIron;
+          document.getElementById("alt-fib").textContent = d.altFib;
+        }
+      });
+
+      document.getElementById("btn-preview").addEventListener("click", function () {
+        previewPanel.hidden = !previewPanel.hidden;
+      });
+      document.getElementById("btn-approve").addEventListener("click", function () {
+        statusBanner.className = "rounded-md px-3 py-2.5 font-body text-body-sm flex items-center justify-between gap-2 bg-primary-container text-on-primary-container border border-primary/30";
+        statusText.textContent = "Approved: Smart alternative applied to Rice + sambar meals. Weekly cost & nutrition updated.";
+        statusBanner.hidden = false;
+      });
+      document.getElementById("btn-reject").addEventListener("click", function () {
+        statusBanner.className = "rounded-md px-3 py-2.5 font-body text-body-sm flex items-center justify-between gap-2 bg-secondary-container text-on-secondary-container border border-secondary/40";
+        statusText.textContent = "Rejected: Keeping original ingredient for now.";
+        statusBanner.hidden = false;
+      });
+      document.getElementById("reset-swap-btn").addEventListener("click", function () {
+        statusBanner.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoshanPlate — Monthly Impact Report</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2F6B3F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E4EFE3',
+        'on-primary-container': '#1F4A2C',
+        'secondary': '#E0A21B',
+        'on-secondary': '#1F2A22',
+        'secondary-container': '#FBEFCF',
+        'on-secondary-container': '#7A5600',
+        'error': '#C4553A',
+        'on-error': '#070707',
+        'error-container': '#F8E0D8',
+        'on-error-container': '#8A2B2B',
+        'surface': '#FBF7EE',
+        'on-surface': '#1F2A22',
+        'surface-variant': '#F0EADB',
+        'on-surface-variant': '#5B665E',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF6EA',
+        'outline': '#E6DFCE',
+        'outline-variant': '#D9D4C5',
+        'dark-card': '#251F1A',
+        'on-dark-card': '#FFFFFF',
+        'success': '#4FAE6A',
+        'on-success': '#1F2A22',
+        'info-container': '#E6EEFB',
+        'on-info-container': '#2B4F8A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '20px',
+        '2xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22.5px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.06em', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'bar-fill': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'bar-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'bar-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .pp-dot { width: 22px; height: 22px; border-radius: 9999px; background: radial-gradient(circle at 50% 50%, #fbf7ee 0 30%, #e0a21b 31% 55%, #2f6b3f 56%); flex-shrink: 0; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[1320px] mx-auto px-4 md:px-6 lg:px-10 py-4 md:py-6 flex flex-col gap-3">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between py-1">
+      <div class="flex items-center gap-2">
+        <span class="pp-dot" aria-hidden="true"></span>
+        <span class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">PoshanPlate</span>
+      </div>
+      <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Prototype · build 23 · 30 Dec 2026</span>
+    </header>
+
+    <!-- Modelled figures banner -->
+    <div class="bg-secondary-container border border-secondary rounded-md px-3 py-2.5 font-body text-body-sm text-on-secondary-container">
+      <strong class="font-label">Honest reporting.</strong> Nutrition and cost deltas are <strong>modelled</strong>; plate waste and student acceptance come from <strong>recorded</strong> pilot &amp; QR logs. No unsupported carbon or water claims are included.
+    </div>
+
+    <!-- Primary Admin Navigation (8 tabs, Report active) -->
+    <nav aria-label="Primary navigation" class="no-print bg-surface-variant p-1 rounded-lg">
+      <div role="tablist" class="grid grid-cols-4 lg:grid-cols-8 gap-1.5">
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Plan</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Swaps</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Ingredients</button>
+        <button role="tab" aria-selected="true" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-surface-container-lowest font-label text-label-md text-primary shadow-sm cursor-pointer">Report</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Pilot</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Feedback</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Recipes</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">About</button>
+      </div>
+    </nav>
+
+    <main class="flex flex-col gap-4">
+
+      <!-- Report Title + Monthly Date Range Selector + Download/Print -->
+      <section class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface">Monthly Impact Report</h1>
+          <p class="font-body text-body-sm text-on-surface-variant">One-page printable summary for hostel administration and cooks.</p>
+        </div>
+        <div class="no-print flex flex-wrap items-center gap-2">
+          <label for="report-month" class="font-label text-label-sm text-on-surface-variant">Date range:</label>
+          <select id="report-month" class="min-h-11 rounded-md border border-outline bg-surface-container-lowest px-3 font-label text-label-md text-on-surface">
+            <option value="dec">Dec 1 – Dec 31, 2026</option>
+            <option value="nov">Nov 1 – Nov 30, 2026</option>
+            <option value="oct">Oct 1 – Oct 31, 2026</option>
+          </select>
+          <button type="button" id="btn-download-rep" class="min-h-11 px-4 rounded-md bg-primary text-on-primary font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span>Download Report</span>
+          </button>
+          <button type="button" id="btn-print-rep" class="min-h-11 px-4 rounded-md bg-surface-container-lowest border border-primary text-primary font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+            <span>Print Report</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Printable One-Page Report Sheet -->
+      <section class="bg-surface-container-lowest border border-outline rounded-xl shadow-sm p-5 flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-outline pb-3">
+          <div>
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Reporting Period</span>
+            <h2 id="rep-period-title" class="font-title text-title-md text-on-surface">December 2026 (Dec 1 – Dec 31, 2026)</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">100 Students · Mixed Hostel</span>
+        </div>
+
+        <!-- Existing Before & After Green Strip -->
+        <div class="bg-primary-container rounded-xl p-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <span class="block font-label text-label-sm uppercase text-on-primary-container">Weekly Score (Modelled)</span>
+            <p class="font-headline text-headline-lg text-on-surface mt-1 tabular-nums">26.6 → <span class="text-primary">48.2</span></p>
+          </div>
+          <div>
+            <span class="block font-label text-label-sm uppercase text-on-primary-container">Original vs. Updated Meal Cost</span>
+            <p id="rep-cost" class="font-headline text-headline-lg text-on-surface mt-1 tabular-nums">Rs 43.0 → <span class="text-primary">Rs 41.2</span></p>
+          </div>
+          <div>
+            <span class="block font-label text-label-sm uppercase text-on-primary-container">Food Cost / Day (100 Students)</span>
+            <p class="font-headline text-headline-lg text-on-surface mt-1 tabular-nums">Rs 13,214 → <span class="text-primary">Rs 12,660</span></p>
+          </div>
+        </div>
+
+        <!-- 6-Card Monthly Impact Metrics -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <article class="bg-surface-container-low border border-outline rounded-lg p-4">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Est. Nutritional Improvement</span>
+            <p id="rep-nutr" class="font-headline text-headline-md text-primary mt-1 tabular-nums">+21.6 Poshan pts</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">+5.4 g protein · +2.3 mg iron · +3.1 g fibre per plate (modelled).</p>
+          </article>
+
+          <article class="bg-surface-container-low border border-outline rounded-lg p-4">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Potential Ingredient Savings</span>
+            <p id="rep-save" class="font-headline text-headline-md text-primary mt-1 tabular-nums">Rs 16,620 / month</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">Driven by Horse gram + Moong blend swap for Toor dal (modelled).</p>
+          </article>
+
+          <article class="bg-surface-container-low border border-outline rounded-lg p-4">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Recorded Food Waste</span>
+            <p id="rep-waste" class="font-headline text-headline-md text-on-error-container mt-1 tabular-nums">44.2 kg total</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">1.4 kg/day average across 31 recorded lunch &amp; dinner logs.</p>
+          </article>
+
+          <article class="bg-surface-container-low border border-outline rounded-lg p-4">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Student Acceptance (QR)</span>
+            <p id="rep-accept" class="font-headline text-headline-md text-primary mt-1 tabular-nums">81% positive</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">From 64 anonymous student QR responses · 76% would choose again.</p>
+          </article>
+
+          <article class="bg-surface-container-low border border-outline rounded-lg p-4">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Millet &amp; Pulse Meals Served</span>
+            <p id="rep-millet" class="font-headline text-headline-md text-primary mt-1 tabular-nums">1,840 meals</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">Ragi mudde, Ragi dosa, and Sprouted moong usal servings.</p>
+          </article>
+
+          <article class="bg-surface-container-low border border-outline rounded-lg p-4">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Swaps Applied</span>
+            <p class="font-headline text-headline-md text-on-surface mt-1 tabular-nums">3 approved swaps</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">Plain dosa → Ragi dosa; Curd rice → Ragi mudde + saaru.</p>
+          </article>
+        </div>
+
+        <!-- 3-Month Progress Trend Chart (Nutrition Score vs Recorded Waste) -->
+        <div class="bg-surface-container-low border border-outline rounded-lg p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">3-Month Pilot Trajectory (Oct – Dec 2026)</span>
+            <div class="flex items-center gap-4 font-label text-label-sm">
+              <span class="inline-flex items-center gap-1.5 text-primary"><span class="w-2.5 h-2.5 rounded-sm bg-primary inline-block"></span>Poshan Score (modelled)</span>
+              <span class="inline-flex items-center gap-1.5 text-on-error-container"><span class="w-2.5 h-2.5 rounded-sm bg-error inline-block"></span>Food Waste (kg, recorded)</span>
+            </div>
+          </div>
+          <svg viewBox="0 0 600 92" class="w-full h-24" role="img" aria-label="3-month trend showing Poshan Score rising from 26.6 to 48.2 and recorded food waste falling from 68.5 kg to 44.2 kg">
+            <!-- Oct -->
+            <text x="12" y="22" fill="#5B665E" font-size="11" font-family="Noto Sans, sans-serif" font-weight="600">Oct 2026</text>
+            <rect x="95" y="10" width="120" height="8" rx="4" fill="#2F6B3F"></rect>
+            <text x="225" y="18" fill="#2F6B3F" font-size="11" font-family="Spline Sans Mono, monospace">26.6 pts</text>
+            <rect x="330" y="10" width="190" height="8" rx="4" fill="#C4553A"></rect>
+            <text x="530" y="18" fill="#8A2B2B" font-size="11" font-family="Spline Sans Mono, monospace">68.5 kg</text>
+
+            <!-- Nov -->
+            <text x="12" y="52" fill="#5B665E" font-size="11" font-family="Noto Sans, sans-serif" font-weight="600">Nov 2026</text>
+            <rect x="95" y="40" width="175" height="8" rx="4" fill="#2F6B3F"></rect>
+            <text x="280" y="48" fill="#2F6B3F" font-size="11" font-family="Spline Sans Mono, monospace">40.8 pts</text>
+            <rect x="330" y="40" width="155" height="8" rx="4" fill="#C4553A"></rect>
+            <text x="495" y="48" fill="#8A2B2B" font-size="11" font-family="Spline Sans Mono, monospace">56.0 kg</text>
+
+            <!-- Dec -->
+            <text x="12" y="82" fill="#1F2A22" font-size="11" font-family="Noto Sans, sans-serif" font-weight="700">Dec 2026</text>
+            <rect x="95" y="70" width="210" height="8" rx="4" fill="#2F6B3F"></rect>
+            <text x="315" y="78" fill="#2F6B3F" font-size="11" font-family="Spline Sans Mono, monospace" font-weight="700">48.2 pts</text>
+            <rect x="330" y="70" width="122" height="8" rx="4" fill="#C4553A"></rect>
+            <text x="462" y="78" fill="#8A2B2B" font-size="11" font-family="Spline Sans Mono, monospace" font-weight="700">44.2 kg</text>
+          </svg>
+        </div>
+
+        <p id="rep-download-msg" hidden class="font-body text-body-sm text-primary font-semibold">Report summary prepared for download.</p>
+      </section>
+
+    </main>
+
+    <footer class="pt-6 pb-4 text-center font-body text-body-sm text-on-surface-variant">
+      Team ThinkMates · Poshan Score v3 · Not medical advice · build 23 · 30 Dec 2026 · Saved on this device
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var months = {
+        dec: { title: "December 2026 (Dec 1 – Dec 31, 2026)", cost: "Rs 43.0 → Rs 41.2", nutr: "+21.6 Poshan pts", save: "Rs 16,620 / month", waste: "44.2 kg total", accept: "81% positive", millet: "1,840 meals" },
+        nov: { title: "November 2026 (Nov 1 – Nov 30, 2026)", cost: "Rs 43.0 → Rs 42.1", nutr: "+14.2 Poshan pts", save: "Rs 8,100 / month", waste: "56.0 kg total", accept: "74% positive", millet: "1,120 meals" },
+        oct: { title: "October 2026 (Oct 1 – Oct 31, 2026)", cost: "Rs 43.0 → Rs 43.0", nutr: "Baseline (0 pts)", save: "Rs 0 / month", waste: "68.5 kg total", accept: "No QR data", millet: "340 meals" }
+      };
+      document.getElementById("report-month").addEventListener("change", function () {
+        var m = months[this.value];
+        document.getElementById("rep-period-title").textContent = m.title;
+        document.getElementById("rep-cost").textContent = m.cost;
+        document.getElementById("rep-nutr").textContent = m.nutr;
+        document.getElementById("rep-save").textContent = m.save;
+        document.getElementById("rep-waste").textContent = m.waste;
+        document.getElementById("rep-accept").textContent = m.accept;
+        document.getElementById("rep-millet").textContent = m.millet;
+      });
+      document.getElementById("btn-print-rep").addEventListener("click", function () {
+        window.print();
+      });
+      document.getElementById("btn-download-rep").addEventListener("click", function () {
+        document.getElementById("rep-download-msg").hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

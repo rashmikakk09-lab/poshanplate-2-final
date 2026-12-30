@@ -1,0 +1,393 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoshanPlate — Ingredients &amp; Inventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2F6B3F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E4EFE3',
+        'on-primary-container': '#1F4A2C',
+        'secondary': '#E0A21B',
+        'on-secondary': '#1F2A22',
+        'secondary-container': '#FBEFCF',
+        'on-secondary-container': '#7A5600',
+        'error': '#C4553A',
+        'on-error': '#070707',
+        'error-container': '#F8E0D8',
+        'on-error-container': '#8A2B2B',
+        'surface': '#FBF7EE',
+        'on-surface': '#1F2A22',
+        'surface-variant': '#F0EADB',
+        'on-surface-variant': '#5B665E',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF6EA',
+        'outline': '#E6DFCE',
+        'outline-variant': '#D9D4C5',
+        'dark-card': '#251F1A',
+        'on-dark-card': '#FFFFFF',
+        'success': '#4FAE6A',
+        'on-success': '#1F2A22',
+        'info-container': '#E6EEFB',
+        'on-info-container': '#2B4F8A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '20px',
+        '2xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22.5px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.06em', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'bar-fill': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'bar-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'bar-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .pp-dot { width: 22px; height: 22px; border-radius: 9999px; background: radial-gradient(circle at 50% 50%, #fbf7ee 0 30%, #e0a21b 31% 55%, #2f6b3f 56%); flex-shrink: 0; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[1320px] mx-auto px-4 md:px-6 lg:px-10 py-4 md:py-6 flex flex-col gap-3">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between py-1">
+      <div class="flex items-center gap-2">
+        <span class="pp-dot" aria-hidden="true"></span>
+        <span class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">PoshanPlate</span>
+      </div>
+      <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Prototype · build 23 · 30 Dec 2026</span>
+    </header>
+
+    <!-- Modelled figures banner -->
+    <div class="bg-secondary-container border border-secondary rounded-md px-3 py-2.5 font-body text-body-sm text-on-secondary-container">
+      <strong class="font-label">Data transparency.</strong> Live, cached, manually entered, and sample prices are labelled per ingredient row.
+    </div>
+
+    <!-- Primary Admin Navigation (8 tabs, Ingredients active) -->
+    <nav aria-label="Primary navigation" class="bg-surface-variant p-1 rounded-lg">
+      <div role="tablist" class="flex flex-wrap lg:grid lg:grid-cols-8 gap-1.5">
+        <button role="tab" aria-selected="false" type="button" class="flex-1 min-w-[72px] min-h-11 lg:min-h-[52px] px-2.5 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Plan</button>
+        <button role="tab" aria-selected="false" type="button" class="flex-1 min-w-[72px] min-h-11 lg:min-h-[52px] px-2.5 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Swaps</button>
+        <button role="tab" aria-selected="true" type="button" class="flex-1 min-w-[96px] min-h-11 lg:min-h-[52px] px-2.5 rounded-md bg-surface-container-lowest font-label text-label-md text-primary shadow-sm cursor-pointer">Ingredients</button>
+        <button role="tab" aria-selected="false" type="button" class="flex-1 min-w-[72px] min-h-11 lg:min-h-[52px] px-2.5 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Report</button>
+        <button role="tab" aria-selected="false" type="button" class="flex-1 min-w-[72px] min-h-11 lg:min-h-[52px] px-2.5 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Pilot</button>
+        <button role="tab" aria-selected="false" type="button" class="flex-1 min-w-[72px] min-h-11 lg:min-h-[52px] px-2.5 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Feedback</button>
+        <button role="tab" aria-selected="false" type="button" class="flex-1 min-w-[72px] min-h-11 lg:min-h-[52px] px-2.5 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Recipes</button>
+        <button role="tab" aria-selected="false" type="button" class="flex-1 min-w-[72px] min-h-11 lg:min-h-[52px] px-2.5 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">About</button>
+      </div>
+    </nav>
+
+    <main class="flex flex-col gap-4">
+
+      <!-- Page Title & Action Buttons -->
+      <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1">
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface">Ingredient Prices &amp; Inventory</h1>
+          <p class="font-body text-body-sm text-on-surface-variant">Track market rates, canteen stock against weekly menu demand, and price spikes.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btn-add-ing" class="min-h-11 px-3.5 rounded-md bg-primary text-on-primary font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span>Add Ingredient</span>
+          </button>
+          <button type="button" id="btn-edit-price" class="min-h-11 px-3.5 rounded-md bg-surface-container-lowest border border-primary text-primary font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+            <span>Edit Price</span>
+          </button>
+          <button type="button" id="btn-update-stock" class="min-h-11 px-3.5 rounded-md bg-surface-container-lowest border border-primary text-primary font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+            <span>Update Stock</span>
+          </button>
+          <button type="button" id="btn-import-csv" class="min-h-11 px-3.5 rounded-md bg-surface-container-lowest border border-outline text-on-surface font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+            <span>Import CSV</span>
+          </button>
+          <button type="button" id="btn-refresh-prices" class="min-h-11 px-3.5 rounded-md bg-secondary-container text-on-secondary-container border border-secondary font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+            <span>Refresh Market Prices</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Action Feedback / Loading / Confirmation / Error Banner -->
+      <div id="ing-feedback" hidden class="rounded-md px-3.5 py-2.5 font-body text-body-sm flex items-center justify-between gap-2">
+        <span id="ing-feedback-text"></span>
+        <button type="button" id="ing-feedback-close" class="font-label text-label-sm underline cursor-pointer">Dismiss</button>
+      </div>
+
+      <!-- Summary Metric Strip & Filter Chips -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="bg-surface-container-lowest border border-outline rounded-xl shadow-sm p-4">
+          <span class="font-label text-label-sm uppercase text-on-surface-variant">Tracked Ingredients</span>
+          <p class="font-headline text-headline-lg text-on-surface mt-1 tabular-nums">8 items</p>
+          <p class="font-body text-body-sm text-on-surface-variant">3 Live · 2 Cached · 2 Manual · 1 Sample</p>
+        </div>
+        <div class="bg-error-container/50 border border-error/40 rounded-xl shadow-sm p-4">
+          <span class="font-label text-label-sm uppercase text-on-error-container">Expensive / Price Spikes</span>
+          <p class="font-headline text-headline-lg text-on-error-container mt-1 tabular-nums">2 flagged</p>
+          <p class="font-body text-body-sm text-on-error-container">Toor dal (+24%), Tomato (+40%)</p>
+        </div>
+        <div class="bg-secondary-container/70 border border-secondary/50 rounded-xl shadow-sm p-4">
+          <span class="font-label text-label-sm uppercase text-on-secondary-container">Low Stock Alerts</span>
+          <p class="font-headline text-headline-lg text-on-secondary-container mt-1 tabular-nums">2 below weekly req.</p>
+          <p class="font-body text-body-sm text-on-secondary-container">Toor dal (6/18 kg), Groundnut (3/8 kg)</p>
+        </div>
+      </section>
+
+      <!-- Filter Chips -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-filter="all" class="filter-chip min-h-10 px-4 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer">All (8)</button>
+        <button type="button" data-filter="alert" class="filter-chip min-h-10 px-4 rounded-full bg-surface-container-lowest border border-outline text-on-surface font-label text-label-md cursor-pointer">Expensive &amp; Low Stock (3)</button>
+        <button type="button" data-filter="sample" class="filter-chip min-h-10 px-4 rounded-full bg-surface-container-lowest border border-outline text-on-surface font-label text-label-md cursor-pointer">Sample Data (1)</button>
+      </div>
+
+      <!-- Inventory Table -->
+      <section class="bg-surface-container-lowest border border-outline rounded-xl shadow-sm overflow-x-auto">
+        <table class="w-full border-collapse text-left min-w-[820px]">
+          <thead>
+            <tr class="border-b border-outline bg-surface-container-low">
+              <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Ingredient</th>
+              <th scope="col" class="py-3 px-3 font-label text-label-md text-on-surface-variant text-right">Current Price</th>
+              <th scope="col" class="py-3 px-3 font-label text-label-md text-on-surface-variant text-right">Prev. &amp; Change</th>
+              <th scope="col" class="py-3 px-3 font-label text-label-md text-on-surface-variant text-right">Stock / Req.</th>
+              <th scope="col" class="py-3 px-3 font-label text-label-md text-on-surface-variant">Availability</th>
+              <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Data Source &amp; Updated</th>
+            </tr>
+          </thead>
+          <tbody id="ing-tbody" class="divide-y divide-outline">
+            <!-- Row 1: Expensive + Low Stock -->
+            <tr data-kind="alert" class="bg-error-container/35">
+              <td class="py-3 px-4">
+                <div class="font-label text-label-md text-on-surface">Toor dal</div>
+                <div class="font-body text-body-sm text-on-error-container font-semibold">High price + below weekly need</div>
+              </td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface tabular-nums">Rs 168/kg</td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-error-container tabular-nums">Rs 135 (+24%)</td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-error-container tabular-nums font-bold">6 / 18 kg</td>
+              <td class="py-3 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm"><span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>Low Stock</span></td>
+              <td class="py-3 px-4">
+                <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Live</span>
+                <span class="block font-body text-body-sm text-on-surface-variant mt-0.5">30 Dec 2026</span>
+              </td>
+            </tr>
+
+            <!-- Row 2: Expensive -->
+            <tr data-kind="alert" class="bg-error-container/25">
+              <td class="py-3 px-4">
+                <div class="font-label text-label-md text-on-surface">Tomato (Hybrid)</div>
+                <div class="font-body text-body-sm text-on-error-container font-semibold">Price spike alert</div>
+              </td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface tabular-nums">Rs 84/kg</td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-error-container tabular-nums">Rs 60 (+40%)</td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface tabular-nums">26 / 25 kg</td>
+              <td class="py-3 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm"><span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>In Stock</span></td>
+              <td class="py-3 px-4">
+                <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Live</span>
+                <span class="block font-body text-body-sm text-on-surface-variant mt-0.5">30 Dec 2026</span>
+              </td>
+            </tr>
+
+            <!-- Row 3: Low Stock -->
+            <tr data-kind="alert" class="bg-secondary-container/40">
+              <td class="py-3 px-4">
+                <div class="font-label text-label-md text-on-surface">Groundnut (Peanuts)</div>
+                <div class="font-body text-body-sm text-on-secondary-container font-semibold">Allergen: Peanuts · Reorder soon</div>
+              </td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface tabular-nums">Rs 124/kg</td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums">Rs 120 (+3%)</td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-secondary-container tabular-nums font-bold">3 / 8 kg</td>
+              <td class="py-3 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm"><span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>Low Stock</span></td>
+              <td class="py-3 px-4">
+                <span class="px-2 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm">Manually entered</span>
+                <span class="block font-body text-body-sm text-on-surface-variant mt-0.5">29 Dec 2026</span>
+              </td>
+            </tr>
+
+            <!-- Row 4: Ragi flour -->
+            <tr data-kind="normal">
+              <td class="py-3 px-4">
+                <div class="font-label text-label-md text-on-surface">Ragi flour (Finger millet)</div>
+              </td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface tabular-nums">Rs 45/kg</td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-primary tabular-nums">Rs 48 (-6%)</td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface tabular-nums">65 / 40 kg</td>
+              <td class="py-3 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm"><span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>In Stock</span></td>
+              <td class="py-3 px-4">
+                <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Live</span>
+                <span class="block font-body text-body-sm text-on-surface-variant mt-0.5">30 Dec 2026</span>
+              </td>
+            </tr>
+
+            <!-- Row 5: Horse gram -->
+            <tr data-kind="normal">
+              <td class="py-3 px-4">
+                <div class="font-label text-label-md text-on-surface">Horse gram (Hurali)</div>
+              </td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface tabular-nums">Rs 92/kg</td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-primary tabular-nums">Rs 98 (-6%)</td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface tabular-nums">34 / 12 kg</td>
+              <td class="py-3 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm"><span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>In Stock</span></td>
+              <td class="py-3 px-4">
+                <span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-sm">Cached</span>
+                <span class="block font-body text-body-sm text-on-surface-variant mt-0.5">28 Dec 2026</span>
+              </td>
+            </tr>
+
+            <!-- Row 6: Moong dal -->
+            <tr data-kind="normal">
+              <td class="py-3 px-4">
+                <div class="font-label text-label-md text-on-surface">Whole green moong</div>
+              </td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface tabular-nums">Rs 116/kg</td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums">Rs 116 (0%)</td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface tabular-nums">28 / 15 kg</td>
+              <td class="py-3 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm"><span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>In Stock</span></td>
+              <td class="py-3 px-4">
+                <span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-sm">Cached</span>
+                <span class="block font-body text-body-sm text-on-surface-variant mt-0.5">28 Dec 2026</span>
+              </td>
+            </tr>
+
+            <!-- Row 7: Sona masoori rice -->
+            <tr data-kind="normal">
+              <td class="py-3 px-4">
+                <div class="font-label text-label-md text-on-surface">Sona masoori rice</div>
+              </td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface tabular-nums">Rs 54/kg</td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums">Rs 54 (0%)</td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface tabular-nums">140 / 90 kg</td>
+              <td class="py-3 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm"><span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>In Stock</span></td>
+              <td class="py-3 px-4">
+                <span class="px-2 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm">Manually entered</span>
+                <span class="block font-body text-body-sm text-on-surface-variant mt-0.5">27 Dec 2026</span>
+              </td>
+            </tr>
+
+            <!-- Row 8: Sample Data -->
+            <tr data-kind="sample">
+              <td class="py-3 px-4">
+                <div class="font-label text-label-md text-on-surface">Cooking oil (Refined sunflower)</div>
+              </td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface tabular-nums">Rs 138/kg</td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums">Rs 135 (+2%)</td>
+              <td class="py-3 px-3 text-right font-mono text-mono-sm text-on-surface tabular-nums">24 / 14 kg</td>
+              <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">In Stock</span></td>
+              <td class="py-3 px-4">
+                <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Sample data</span>
+                <span class="block font-body text-body-sm text-on-surface-variant mt-0.5">Illustrative</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+
+    <footer class="pt-6 pb-4 text-center font-body text-body-sm text-on-surface-variant">
+      Team ThinkMates · Poshan Score v3 · Not medical advice · build 23 · 30 Dec 2026 · Saved on this device
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var fb = document.getElementById("ing-feedback");
+      var fbText = document.getElementById("ing-feedback-text");
+
+      function showMsg(cls, msg) {
+        fb.className = "rounded-md px-3.5 py-2.5 font-body text-body-sm flex items-center justify-between gap-2 " + cls;
+        fbText.textContent = msg;
+        fb.hidden = false;
+      }
+
+      document.getElementById("ing-feedback-close").addEventListener("click", function () { fb.hidden = true; });
+      document.getElementById("btn-add-ing").addEventListener("click", function () {
+        showMsg("bg-primary-container text-on-primary-container border border-primary/30", "Add Ingredient: Enter name, unit price (Rs/kg), and current stock to add a new pantry item.");
+      });
+      document.getElementById("btn-edit-price").addEventListener("click", function () {
+        showMsg("bg-info-container text-on-info-container", "Edit Price mode: Select any row to update its price manually (source will be marked 'Manually entered').");
+      });
+      document.getElementById("btn-update-stock").addEventListener("click", function () {
+        showMsg("bg-info-container text-on-info-container", "Update Stock mode: Adjust available kg after kitchen delivery or daily issue.");
+      });
+      document.getElementById("btn-import-csv").addEventListener("click", function () {
+        showMsg("bg-primary-container text-on-primary-container border border-primary/30", "Import CSV ready: Upload a 2-column CSV (ingredient_name, price_per_kg, stock_kg).");
+      });
+      document.getElementById("btn-refresh-prices").addEventListener("click", function () {
+        showMsg("bg-secondary-container text-on-secondary-container border border-secondary", "Refreshing market prices... 3 live prices updated as of 30 Dec 2026.");
+      });
+
+      var chips = document.querySelectorAll(".filter-chip");
+      var rows = document.querySelectorAll("#ing-tbody tr");
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          chips.forEach(function (c) {
+            c.className = "filter-chip min-h-[38px] px-4 rounded-full bg-surface-container-lowest border border-outline text-on-surface font-label text-label-md cursor-pointer";
+          });
+          chip.className = "filter-chip min-h-[38px] px-4 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer";
+          var f = chip.getAttribute("data-filter");
+          rows.forEach(function (r) {
+            r.hidden = !(f === "all" || r.getAttribute("data-kind") === f);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

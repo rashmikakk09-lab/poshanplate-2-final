@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoshanPlate — Pilot Waste &amp; Demand Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2F6B3F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E4EFE3',
+        'on-primary-container': '#1F4A2C',
+        'secondary': '#E0A21B',
+        'on-secondary': '#1F2A22',
+        'secondary-container': '#FBEFCF',
+        'on-secondary-container': '#7A5600',
+        'error': '#C4553A',
+        'on-error': '#070707',
+        'error-container': '#F8E0D8',
+        'on-error-container': '#8A2B2B',
+        'surface': '#FBF7EE',
+        'on-surface': '#1F2A22',
+        'surface-variant': '#F0EADB',
+        'on-surface-variant': '#5B665E',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF6EA',
+        'outline': '#E6DFCE',
+        'outline-variant': '#D9D4C5',
+        'dark-card': '#251F1A',
+        'on-dark-card': '#FFFFFF',
+        'success': '#4FAE6A',
+        'on-success': '#1F2A22',
+        'info-container': '#E6EEFB',
+        'on-info-container': '#2B4F8A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '20px',
+        '2xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22.5px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.06em', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'bar-fill': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'bar-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'bar-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .pp-dot { width: 22px; height: 22px; border-radius: 9999px; background: radial-gradient(circle at 50% 50%, #fbf7ee 0 30%, #e0a21b 31% 55%, #2f6b3f 56%); flex-shrink: 0; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[1320px] mx-auto px-4 md:px-6 lg:px-10 py-4 md:py-6 flex flex-col gap-3">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between py-1">
+      <div class="flex items-center gap-2">
+        <span class="pp-dot" aria-hidden="true"></span>
+        <span class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">PoshanPlate</span>
+      </div>
+      <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Prototype · build 23 · 30 Dec 2026</span>
+    </header>
+
+    <!-- Modelled figures banner -->
+    <div class="bg-secondary-container border border-secondary rounded-md px-3 py-2.5 font-body text-body-sm text-on-secondary-container">
+      <strong class="font-label">Recorded vs. Forecast.</strong> Staff-entered servings and leftover weights are <strong>Recorded measurements</strong>; demand and waste-cost projections are <strong>Modelled forecasts</strong>.
+    </div>
+
+    <!-- Primary Admin Navigation (8 tabs, Pilot active) -->
+    <nav aria-label="Primary navigation" class="bg-surface-variant p-1 rounded-lg">
+      <div role="tablist" class="grid grid-cols-4 lg:grid-cols-8 gap-1.5">
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Plan</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Swaps</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Ingredients</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Report</button>
+        <button role="tab" aria-selected="true" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-surface-container-lowest font-label text-label-md text-primary shadow-sm cursor-pointer">Pilot</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Feedback</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">Recipes</button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-[44px] lg:min-h-[52px] px-2 rounded-md bg-transparent font-label text-label-md text-on-surface-variant cursor-pointer">About</button>
+      </div>
+    </nav>
+
+    <main class="flex flex-col gap-5">
+
+      <section class="pt-1">
+        <h1 class="font-headline text-headline-md text-on-surface">Pilot Dashboard — Waste &amp; Demand Tracker</h1>
+        <p class="font-body text-body-sm text-on-surface-variant mt-1">
+          For the 4–6 week canteen pilot. Record servings prepared, servings sold, leftovers weighed, and student survey results after each meal.
+        </p>
+      </section>
+
+      <!-- Existing Add a measurement card extended with Servings prepared, Unsold servings -->
+      <section class="bg-surface-container-lowest border border-outline rounded-xl shadow-sm p-4 md:p-5 flex flex-col gap-4">
+        <h2 class="font-title text-title-md text-on-surface">Add a measurement</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <span class="block font-label text-label-sm text-on-surface-variant mb-2">Meal</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="min-h-10 px-4 rounded-full bg-surface-container-lowest border border-outline font-label text-label-md cursor-pointer">Breakfast</button>
+              <button type="button" class="min-h-10 px-4 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer">Lunch</button>
+              <button type="button" class="min-h-10 px-4 rounded-full bg-surface-container-lowest border border-outline font-label text-label-md cursor-pointer">Dinner</button>
+            </div>
+          </div>
+          <div>
+            <span class="block font-label text-label-sm text-on-surface-variant mb-2">Period</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="min-h-10 px-4 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer">Baseline</button>
+              <button type="button" class="min-h-10 px-4 rounded-full bg-surface-container-lowest border border-outline font-label text-label-md cursor-pointer">Post-improvement</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
+          <label class="flex flex-col gap-1 font-label text-label-sm text-on-surface-variant">
+            <span>Date</span>
+            <input type="text" value="30/12/2026" class="min-h-11 rounded-md border border-outline bg-surface-container-lowest px-3 font-mono text-body-md text-on-surface">
+          </label>
+          <div class="bg-primary-container rounded-lg p-3 font-body text-body-sm text-on-primary-container">
+            <strong>Wednesday lunch: Curd rice</strong> — score <strong>14.6</strong>, protein <strong>5.5 g</strong>, iron <strong>0.9 mg</strong>, cost <strong>Rs 35</strong>/plate (modelled).
+          </div>
+        </div>
+
+        <!-- Waste & Servings Inputs -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <label class="flex flex-col gap-1 font-label text-label-sm text-on-surface-variant">
+            <span>Servings prepared</span>
+            <input id="inp-prep" type="number" min="0" value="120" class="min-h-11 rounded-md border border-outline bg-surface-container-lowest px-3 font-mono text-body-md text-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1 font-label text-label-sm text-on-surface-variant">
+            <span>Servings sold</span>
+            <input id="inp-sold" type="number" min="0" value="106" class="min-h-11 rounded-md border border-outline bg-surface-container-lowest px-3 font-mono text-body-md text-on-surface tabular-nums">
+          </label>
+          <div class="flex flex-col gap-1 font-label text-label-sm text-on-surface-variant">
+            <span>Unsold servings (auto)</span>
+            <div id="out-unsold" class="min-h-11 rounded-md border border-outline bg-surface-container-low px-3 flex items-center font-mono text-body-md text-on-error-container font-bold tabular-nums">14 servings</div>
+          </div>
+          <label class="flex flex-col gap-1 font-label text-label-sm text-on-surface-variant">
+            <span>Leftovers weighed (kg)</span>
+            <input id="inp-leftovers" type="number" step="0.1" min="0" value="2.4" class="min-h-11 rounded-md border border-outline bg-surface-container-lowest px-3 font-mono text-body-md text-on-surface tabular-nums">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <label class="flex flex-col gap-1 font-label text-label-sm text-on-surface-variant">
+            <span>Acceptance %</span>
+            <input type="number" min="0" max="100" placeholder="e.g. 78" class="min-h-11 rounded-md border border-outline bg-surface-container-lowest px-3 font-mono text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-1 font-label text-label-sm text-on-surface-variant">
+            <span>Choose again %</span>
+            <input type="number" min="0" max="100" placeholder="e.g. 72" class="min-h-11 rounded-md border border-outline bg-surface-container-lowest px-3 font-mono text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-1 font-label text-label-sm text-on-surface-variant">
+            <span>Dissatisfaction %</span>
+            <input type="number" min="0" max="100" placeholder="e.g. 9" class="min-h-11 rounded-md border border-outline bg-surface-container-lowest px-3 font-mono text-body-md text-on-surface">
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button type="button" id="btn-save-meas" class="min-h-11 px-5 rounded-md bg-primary text-on-primary font-label text-label-md shadow-sm cursor-pointer">Save measurement</button>
+          <span id="save-confirm" hidden class="font-body text-body-sm text-primary font-semibold">Saved to device log.</span>
+        </div>
+      </section>
+
+      <!-- UPGRADE 5: Waste & Demand Insights (Recorded vs Modelled Forecast + Insufficient Data toggle) -->
+      <section class="flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-headline text-headline-md text-on-surface">Waste &amp; Demand Insights</h2>
+          <button type="button" id="toggle-hist-data" class="min-h-10 px-3.5 rounded-md bg-surface-container-lowest border border-outline font-label text-label-sm text-on-surface cursor-pointer">
+            Preview insufficient-data state
+          </button>
+        </div>
+
+        <!-- Insufficient Data State -->
+        <div id="insufficient-data-box" hidden class="bg-surface-container-lowest border border-outline rounded-xl shadow-sm p-6 text-center flex flex-col items-center gap-2">
+          <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">hourglass_empty</span>
+          <h3 class="font-title text-title-md text-on-surface">Insufficient historical data for demand forecasts</h3>
+          <p class="font-body text-body-sm text-on-surface-variant max-w-lg">
+            At least 3 recorded meal measurements are required before PoshaPlate can estimate upcoming demand, suggested preparation quantities, or waste cost trends.
+          </p>
+        </div>
+
+        <!-- Recorded vs Forecast Grid -->
+        <div id="insights-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+          <!-- Recorded Measurements Card -->
+          <article class="bg-surface-container-lowest border border-outline rounded-xl shadow-sm p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-title text-title-md text-on-surface">Historical Consumption &amp; Waste</h3>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+                <span>Recorded measurement</span>
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-surface-container-low rounded-md p-3">
+                <span class="block font-label text-label-sm text-on-surface-variant">Avg. Servings Prepared</span>
+                <span class="font-headline text-headline-md text-on-surface tabular-nums">120 / meal</span>
+              </div>
+              <div class="bg-surface-container-low rounded-md p-3">
+                <span class="block font-label text-label-sm text-on-surface-variant">Avg. Servings Sold</span>
+                <span class="font-headline text-headline-md text-primary tabular-nums">108 / meal</span>
+              </div>
+              <div class="bg-surface-container-low rounded-md p-3">
+                <span class="block font-label text-label-sm text-on-surface-variant">Avg. Unsold Servings</span>
+                <span class="font-headline text-headline-md text-on-error-container tabular-nums">12 / meal</span>
+              </div>
+              <div class="bg-surface-container-low rounded-md p-3">
+                <span class="block font-label text-label-sm text-on-surface-variant">Avg. Leftovers Weighed</span>
+                <span class="font-headline text-headline-md text-on-error-container tabular-nums">2.1 kg / meal</span>
+              </div>
+            </div>
+
+            <!-- 7-Day Demand vs Unsold Trend SVG Chart -->
+            <div class="bg-surface-container-low border border-outline rounded-lg p-3 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">7-Day Lunch Servings (23–29 Dec)</span>
+                <div class="flex items-center gap-3 font-label text-label-sm">
+                  <span class="inline-flex items-center gap-1 text-primary"><span class="w-2.5 h-2.5 rounded-sm bg-primary inline-block"></span>Sold</span>
+                  <span class="inline-flex items-center gap-1 text-on-error-container"><span class="w-2.5 h-2.5 rounded-sm bg-error inline-block"></span>Unsold</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 420 92" class="w-full h-24" role="img" aria-label="7-day bar chart of sold versus unsold lunch servings from December 23 to December 29">
+                <!-- Day bars (Prepared = 120 max height 64px) -->
+                <rect x="18" y="14" width="24" height="52" rx="3" fill="#2F6B3F"></rect>
+                <rect x="18" y="6" width="24" height="7" rx="2" fill="#C4553A"></rect>
+                <text x="30" y="84" text-anchor="middle" fill="#5B665E" font-size="10" font-family="Spline Sans Mono, monospace">23</text>
+
+                <rect x="74" y="12" width="24" height="54" rx="3" fill="#2F6B3F"></rect>
+                <rect x="74" y="6" width="24" height="5" rx="2" fill="#C4553A"></rect>
+                <text x="86" y="84" text-anchor="middle" fill="#5B665E" font-size="10" font-family="Spline Sans Mono, monospace">24</text>
+
+                <rect x="130" y="16" width="24" height="50" rx="3" fill="#2F6B3F"></rect>
+                <rect x="130" y="6" width="24" height="9" rx="2" fill="#C4553A"></rect>
+                <text x="142" y="84" text-anchor="middle" fill="#5B665E" font-size="10" font-family="Spline Sans Mono, monospace">25</text>
+
+                <rect x="186" y="11" width="24" height="55" rx="3" fill="#2F6B3F"></rect>
+                <rect x="186" y="6" width="24" height="4" rx="2" fill="#C4553A"></rect>
+                <text x="198" y="84" text-anchor="middle" fill="#5B665E" font-size="10" font-family="Spline Sans Mono, monospace">26</text>
+
+                <rect x="242" y="13" width="24" height="53" rx="3" fill="#2F6B3F"></rect>
+                <rect x="242" y="6" width="24" height="6" rx="2" fill="#C4553A"></rect>
+                <text x="254" y="84" text-anchor="middle" fill="#5B665E" font-size="10" font-family="Spline Sans Mono, monospace">27</text>
+
+                <rect x="298" y="15" width="24" height="51" rx="3" fill="#2F6B3F"></rect>
+                <rect x="298" y="6" width="24" height="8" rx="2" fill="#C4553A"></rect>
+                <text x="310" y="84" text-anchor="middle" fill="#5B665E" font-size="10" font-family="Spline Sans Mono, monospace">28</text>
+
+                <rect x="354" y="14" width="24" height="52" rx="3" fill="#2F6B3F"></rect>
+                <rect x="354" y="6" width="24" height="7" rx="2" fill="#C4553A"></rect>
+                <text x="366" y="84" text-anchor="middle" fill="#5B665E" font-size="10" font-family="Spline Sans Mono, monospace">29</text>
+              </svg>
+            </div>
+
+            <p class="font-body text-body-sm text-on-surface-variant">Based on 7 recorded lunch logs (23–29 Dec 2026). Curd rice and Veg fried rice had the highest plate leftovers.</p>
+          </article>
+
+          <!-- Modelled Forecasts Card -->
+          <article class="bg-surface-container-lowest border border-outline rounded-xl shadow-sm p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-title text-title-md text-on-surface">Upcoming Meal Demand &amp; Waste Cost</h3>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+                <span>Modelled forecast</span>
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="bg-secondary-container/50 rounded-md p-3">
+                <span class="block font-label text-label-sm text-on-secondary-container">Est. Demand (Next Lunch)</span>
+                <span class="font-headline text-headline-md text-on-surface tabular-nums">107–112</span>
+              </div>
+              <div class="bg-primary-container/60 rounded-md p-3">
+                <span class="block font-label text-label-sm text-on-primary-container">Suggested Prep Qty</span>
+                <span class="font-headline text-headline-md text-primary tabular-nums">112 servings</span>
+              </div>
+              <div class="bg-error-container/50 rounded-md p-3">
+                <span class="block font-label text-label-sm text-on-error-container">Est. Waste Cost</span>
+                <span class="font-headline text-headline-md text-on-error-container tabular-nums">Rs 420/day</span>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Reducing lunch prep from 120 to 112 servings avoids ~8 unsold plates/day (~Rs 280/day ingredient savings, modelled).</p>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="pt-6 pb-4 text-center font-body text-body-sm text-on-surface-variant">
+      Team ThinkMates · Poshan Score v3 · Not medical advice · build 23 · 30 Dec 2026 · Saved on this device
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var prep = document.getElementById("inp-prep");
+      var sold = document.getElementById("inp-sold");
+      var outUnsold = document.getElementById("out-unsold");
+      function updateUnsold() {
+        var p = parseInt(prep.value, 10) || 0;
+        var s = parseInt(sold.value, 10) || 0;
+        outUnsold.textContent = Math.max(0, p - s) + " servings";
+      }
+      prep.addEventListener("input", updateUnsold);
+      sold.addEventListener("input", updateUnsold);
+
+      document.getElementById("btn-save-meas").addEventListener("click", function () {
+        document.getElementById("save-confirm").hidden = false;
+      });
+
+      var insuff = false;
+      document.getElementById("toggle-hist-data").addEventListener("click", function () {
+        insuff = !insuff;
+        document.getElementById("insufficient-data-box").hidden = !insuff;
+        document.getElementById("insights-grid").hidden = insuff;
+        this.textContent = insuff ? "Show recorded & forecast data" : "Preview insufficient-data state";
+      });
+    })();
+  </script>
+
+
+</body></html>
